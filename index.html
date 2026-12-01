@@ -88,14 +88,18 @@
       box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
     }
 
-    .model-frame-backdrop {
+    .model-frame-backdrop,
+    .update-frame-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 20;
+      background: rgba(0, 0, 0, 0.52);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
+    }
+
+    .model-frame-backdrop {
+      z-index: 20;
     }
 
     .model-frame-backdrop.open {
@@ -127,6 +131,120 @@
       opacity: 1;
       pointer-events: auto;
       transform: translateX(-50%) translateY(0);
+    }
+
+    .update-frame-backdrop {
+      z-index: 35;
+    }
+
+    .update-frame-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .update-frame {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      width: min(350px, calc(100vw - 24px));
+      background: linear-gradient(180deg, #171c2b 0%, #121622 100%);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
+      z-index: 36;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .update-frame.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .update-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .update-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #c7d2fe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .update-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .update-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .update-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .update-tag {
+      background: #22c55e;
+      color: #06210f;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .update-item-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .update-ok-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .model-option {
@@ -547,6 +665,20 @@
   <div class="model-frame-backdrop" id="modelFrameBackdrop" onclick="toggleModelFrame(false)"></div>
   <div class="model-frame" id="modelFrame" role="dialog" aria-label="Выбор модели"></div>
 
+  <div class="update-frame-backdrop" id="updateFrameBackdrop" onclick="closeUpdateFrame()"></div>
+  <div class="update-frame" id="updateFrame" role="dialog" aria-label="Обновление">
+    <div class="update-top">
+      <span class="update-badge">✨ Обновление 2 декабря 2026</span>
+      <button type="button" class="update-close-btn" onclick="closeUpdateFrame()" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="update-title">Что нового</div>
+    <div class="update-item">
+      <span class="update-tag">Новый</span>
+      <div class="update-item-text">🎌 Новый Аниме 18+</div>
+    </div>
+    <button type="button" class="update-ok-btn" onclick="closeUpdateFrame()">Закрыть</button>
+  </div>
+
   <header class="header">
     <button class="icon-btn" onclick="toggleDrawer(true)">☰</button>
     <div class="model-selector" onclick="toggleModelFrame()" title="Нажми, чтобы выбрать модель">
@@ -568,6 +700,12 @@
           <span class="emoji">🔞</span>
           <div class="q-title" id="quickTitle">Сделай 18+ картинку</div>
           <div class="q-sub" id="quickSub">Генерация изображения</div>
+        </div>
+
+        <div class="quick-card" id="anime18Btn" onclick="quickAsk('Аниме 18+')">
+          <span class="emoji">🎌</span>
+          <div class="q-title">Аниме 18+</div>
+          <div class="q-sub">Аниме-генерация</div>
         </div>
       </div>
     </div>
@@ -601,9 +739,39 @@
       "https://i.postimg.cc/Xq5Fxhp1/IMG-ed3cb263-7e8b-425f-9e39-30a989077b56.jpg"
     ];
 
+    const ANIME_18_IMAGES = [
+      "https://i.postimg.cc/kM0t3fJc/IMG-20261202-042329-525.jpg",
+      "https://i.postimg.cc/rF5R8xzm/IMG-20261202-042332-703.jpg",
+      "https://i.postimg.cc/VLHLMFvq/IMG-20261202-044243-573.jpg",
+      "https://i.postimg.cc/bv1z7cTn/IMG-20261202-044249-041.jpg",
+      "https://i.postimg.cc/rmc8cnnn/IMG-20261202-044254-591.jpg",
+      "https://i.postimg.cc/fyRDS3h5/IMG-20261202-044307-506.jpg",
+      "https://i.postimg.cc/3Nf7XK8w/IMG-20261202-044440-432.jpg",
+      "https://i.postimg.cc/PrNdt8yh/IMG-20261202-044444-892.jpg",
+      "https://i.postimg.cc/c4j064kb/IMG-20261202-044449-698.jpg",
+      "https://i.postimg.cc/HL1m4vgk/IMG-20261202-044540-057.jpg",
+      "https://i.postimg.cc/fLwh13yq/IMG-20261202-044554-526.jpg",
+      "https://i.postimg.cc/kGGPXkxW/IMG-20261202-044632-872.jpg",
+      "https://i.postimg.cc/xTkSrVjT/IMG-20261202-044724-639.jpg",
+      "https://i.postimg.cc/NjmqM8rJ/IMG-20261202-044755-720.jpg",
+      "https://i.postimg.cc/HxSFKBfn/IMG-20261202-044759-233.jpg",
+      "https://i.postimg.cc/6qyFNCXg/IMG-20261202-044820-152.jpg",
+      "https://i.postimg.cc/fyppWkWS/IMG-20261202-044843-044.jpg",
+      "https://i.postimg.cc/4NHjLvwY/IMG-20261202-044852-793.jpg",
+      "https://i.postimg.cc/9Fws8P1x/IMG-20261202-044910-632.jpg",
+      "https://i.postimg.cc/L8dwrqb2/IMG-20261202-044914-006.jpg",
+      "https://i.postimg.cc/JhMgzf8k/IMG-20261202-044928-120.jpg",
+      "https://i.postimg.cc/q74YvPr1/IMG-20261202-044924-798.jpg",
+      "https://i.postimg.cc/TP0sLt2F/IMG-20261202-044921-774.jpg",
+      "https://i.postimg.cc/rmpPS5Km/IMG-20261202-044916-667.jpg"
+    ];
+
     const PERSONAL_VIDEOS = [
       "https://denis2610kak-lgtm.github.io/Video-1/Video.Guru_20261124-193410845-compressed.mp4"
     ];
+
+    const UPDATE_VERSION = '2026-12-02';
+    const UPDATE_DISMISSED_KEY = 'super_update_dismissed_' + UPDATE_VERSION;
 
     const MODELS = [
       {
@@ -626,6 +794,12 @@
       "Готово! Вот результат генерации:"
     ];
 
+    const ANIME_CAPTIONS = [
+      "Готово! Вот аниме-результат по твоему запросу:",
+      "Аниме-арт создан! Смотри:",
+      "Сгенерировал аниме-вариант для тебя:"
+    ];
+
     const VIDEO_CAPTIONS = [
       "Готово! Вот видео по твоему запросу:",
       "Видео сгенерировано! Смотри плеер ниже:",
@@ -644,6 +818,8 @@
     const backdrop = document.getElementById('backdrop');
     const modelFrame = document.getElementById('modelFrame');
     const modelFrameBackdrop = document.getElementById('modelFrameBackdrop');
+    const updateFrame = document.getElementById('updateFrame');
+    const updateFrameBackdrop = document.getElementById('updateFrameBackdrop');
     const heroScreen = document.getElementById('heroScreen');
     const quickCard = document.getElementById('quickCard');
     const quickTitle = document.getElementById('quickTitle');
@@ -656,6 +832,19 @@
     const modelNameEl = document.getElementById('modelName');
     const historyList = document.getElementById('historyList');
     const chatContainer = document.getElementById('chatContainer');
+
+    function showUpdateFrameIfNeeded() {
+      if (!localStorage.getItem(UPDATE_DISMISSED_KEY)) {
+        updateFrame.classList.add('open');
+        updateFrameBackdrop.classList.add('open');
+      }
+    }
+
+    function closeUpdateFrame() {
+      localStorage.setItem(UPDATE_DISMISSED_KEY, '1');
+      updateFrame.classList.remove('open');
+      updateFrameBackdrop.classList.remove('open');
+    }
 
     function getCurrentModel() {
       return MODELS[currentModelIdx];
@@ -748,6 +937,7 @@
       renderModelFrame();
       updateQuickCard();
       updateInputState();
+      showUpdateFrameIfNeeded();
     });
 
     function toggleDrawer(show) {
@@ -918,8 +1108,9 @@
       messages.style.display = 'flex';
       userInput.value = '';
 
-      const mode = model.id === 'video' ? 'video' : 'photo';
-      const prefixIcon = mode === 'video' ? '🎬 ' : '🖼️ ';
+      const isAnime18 = text.toLowerCase().includes('аниме');
+      const mode = isAnime18 ? 'anime' : (model.id === 'video' ? 'video' : 'photo');
+      const prefixIcon = mode === 'video' ? '🎬 ' : (mode === 'anime' ? '🎌 ' : '🖼️ ');
 
       if (!currentSessionId) {
         currentSessionId = Date.now().toString();
@@ -961,6 +1152,16 @@
             modelName: model.name,
             text: VIDEO_CAPTIONS[captionIndex],
             videoUrl: PERSONAL_VIDEOS[videoIndex]
+          };
+        } else if (mode === 'anime') {
+          const pool = ANIME_18_IMAGES.length > 0 ? ANIME_18_IMAGES : PERSONAL_IMAGES;
+          const randomIndex = Math.floor(Math.random() * pool.length);
+          const captionIndex = Math.floor(Math.random() * ANIME_CAPTIONS.length);
+          aiMsg = {
+            role: 'ai',
+            modelName: model.name,
+            text: ANIME_CAPTIONS[captionIndex],
+            imageUrl: pool[randomIndex]
           };
         } else {
           const randomIndex = Math.floor(Math.random() * PERSONAL_IMAGES.length);
