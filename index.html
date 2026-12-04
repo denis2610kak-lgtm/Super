@@ -86,18 +86,6 @@
       display: inline-flex;
     }
 
-    .beta-pill {
-      background: rgba(245, 158, 11, 0.22);
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      color: #fde68a;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      padding: 2px 6px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
     .model-selector {
       display: flex;
       align-items: center;
@@ -187,7 +175,7 @@
       top: 72px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
-      width: min(360px, calc(100vw - 24px));
+      width: min(350px, calc(100vw - 24px));
       background: linear-gradient(180deg, #171c2b 0%, #121622 100%);
       border: 1px solid rgba(99, 102, 241, 0.45);
       border-radius: 22px;
@@ -199,7 +187,7 @@
       transition: opacity 0.2s, transform 0.2s;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .update-frame.open {
@@ -269,21 +257,10 @@
       flex-shrink: 0;
     }
 
-    .update-tag.beta {
-      background: #f59e0b;
-      color: #1c1002;
-    }
-
-    .update-tag.time {
-      background: #6366f1;
-      color: #ffffff;
-    }
-
     .update-item-text {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text-primary);
-      line-height: 1.35;
     }
 
     .update-ok-btn {
@@ -296,7 +273,6 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 2px;
     }
 
     .model-option {
@@ -1057,17 +1033,14 @@
   <div class="owner-modal-backdrop" id="ownerBackdrop">
     <div class="owner-modal" role="dialog" aria-label="Панель OwnerSupreAI">
       <div class="update-top">
-        <div class="update-title" style="display:flex;align-items:center;gap:8px;">
-          <span>👑 Чат заявок • OwnerSupreAI</span>
-          <span class="beta-pill">BETA</span>
-        </div>
+        <div class="update-title">👑 Чат заявок • OwnerSupreAI</div>
         <button type="button" class="update-close-btn" onclick="closeOwnerPanel()">✕</button>
       </div>
 
       <div class="owner-feed" id="ownerFeed"></div>
 
       <div class="owner-reply-box" id="ownerReplyBox">
-        <div style="font-size: 12px; color: var(--text-secondary);" id="ownerTargetLabel">Бета-функция работает с 17:00 до 23:00 по Омску. Выбери заявку сверху:</div>
+        <div style="font-size: 12px; color: var(--text-secondary);" id="ownerTargetLabel">Выбери заявку сверху или напиши ответ:</div>
         <input type="text" class="owner-reply-input" id="ownerReplyText" placeholder="Текст ответа пользователю (например: Готово, вот собачка!)" />
         <input type="text" class="owner-reply-input" id="ownerReplyMedia" placeholder="Ссылка на фото/видео или DataURL (можно нажать «Взять фото»)" />
         <button type="button" class="owner-send-btn" id="ownerSendReplyBtn" onclick="sendOwnerReply()">Отправить пользователю</button>
@@ -1101,25 +1074,17 @@
   <div class="model-frame" id="modelFrame" role="dialog" aria-label="Выбор модели"></div>
 
   <div class="update-frame-backdrop" id="updateFrameBackdrop" onclick="closeUpdateFrame()"></div>
-  <div class="update-frame" id="updateFrame" role="dialog" aria-label="Новое обновление">
+  <div class="update-frame" id="updateFrame" role="dialog" aria-label="Обновление">
     <div class="update-top">
-      <span class="update-badge">✨ Обновление 4 декабря 2026</span>
+      <span class="update-badge">✨ Обновление 2 декабря 2026</span>
       <button type="button" class="update-close-btn" onclick="closeUpdateFrame()" aria-label="Закрыть">✕</button>
     </div>
     <div class="update-title">Что нового</div>
     <div class="update-item">
-      <span class="update-tag beta">Beta</span>
-      <div class="update-item-text">👑 Чат заявок и отправка фото для OwnerSupreAI — бета-версия новой функции</div>
-    </div>
-    <div class="update-item">
-      <span class="update-tag time">Омск</span>
-      <div class="update-item-text">🕒 Работает с 17:00 до 23:00 по Омску</div>
-    </div>
-    <div class="update-item">
       <span class="update-tag">Новый</span>
       <div class="update-item-text">🎌 Новый Аниме 18+</div>
     </div>
-    <button type="button" class="update-ok-btn" onclick="closeUpdateFrame()">Понятно, закрыть</button>
+    <button type="button" class="update-ok-btn" onclick="closeUpdateFrame()">Закрыть</button>
   </div>
 
   <header class="header">
@@ -1130,10 +1095,7 @@
       <span style="font-size: 11px; color: var(--text-secondary);">▼</span>
     </div>
     <div class="header-right">
-      <button type="button" class="owner-btn" id="ownerBtn" onclick="openOwnerPanel()" title="Панель OwnerSupreAI (BETA, 17:00–23:00 по Омску)">
-        <span>👑 Owner</span>
-        <span class="beta-pill">BETA</span>
-      </button>
+      <button type="button" class="owner-btn" id="ownerBtn" onclick="openOwnerPanel()" title="Панель OwnerSupreAI">👑 Owner</button>
       <button class="icon-btn" onclick="startNewChat()" title="Новый чат">➕</button>
     </div>
   </header>
@@ -1166,7 +1128,7 @@
     <div class="attach-preview" id="attachPreview">
       <div class="attach-preview-left">
         <img class="attach-thumb" id="attachThumb" alt="Превью" />
-        <span class="attach-label" id="attachLabel">Фото прикреплено (BETA)</span>
+        <span class="attach-label" id="attachLabel">Фото прикреплено</span>
       </div>
       <button type="button" class="mini-btn" onclick="clearAttachedPhoto()">Убрать</button>
     </div>
@@ -1174,7 +1136,7 @@
     <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoFileChange(event)" />
 
     <div class="input-wrapper" id="inputWrapper">
-      <button type="button" class="attach-btn" id="attachBtn" onclick="triggerPhotoPicker()" title="Прикрепить фото (BETA, 17:00–23:00 по Омску)">🖼️</button>
+      <button type="button" class="attach-btn" id="attachBtn" onclick="triggerPhotoPicker()" title="Прикрепить фото">🖼️</button>
       <input
         type="text"
         id="userInput"
@@ -1259,7 +1221,7 @@
       "https://denis2610kak-lgtm.github.io/Video-1/Video.Guru_20261124-193410845-compressed.mp4"
     ];
 
-    const UPDATE_VERSION = '2026-12-04-oms';
+    const UPDATE_VERSION = '2026-12-02';
     const UPDATE_DISMISSED_KEY = 'super_update_dismissed_' + UPDATE_VERSION;
     const CURRENT_USER_KEY = 'super_current_user_v1';
     const USER_CHATS_CACHE_PREFIX = 'super_user_chats_cache_v1_';
@@ -1472,7 +1434,7 @@
         attachedPhotoDataUrl = dataUrl;
         attachedPhotoName = file.name || 'photo.jpg';
         attachThumb.src = dataUrl;
-        attachLabel.textContent = `${attachedPhotoName} (BETA)`;
+        attachLabel.textContent = attachedPhotoName;
         attachPreview.classList.add('visible');
       } catch (_) {}
     }
@@ -1529,7 +1491,7 @@
 
             const aiMsg = {
               role: 'ai',
-              modelName: 'OwnerSupreAI (BETA)',
+              modelName: 'OwnerSupreAI',
               replyId: reply.id,
               text: reply.text || 'Готово! Вот результат:',
               imageUrl: reply.imageUrl || undefined,
@@ -1563,7 +1525,7 @@
       selectedInboxId = itemId;
       const item = ownerInboxItems.find((x) => x.id === itemId);
       if (!item) return;
-      ownerTargetLabel.textContent = `Ответ для ${item.senderNick}: «${item.text || 'фото'}» (BETA, 17:00–23:00 по Омску)`;
+      ownerTargetLabel.textContent = `Ответ для ${item.senderNick}: «${item.text || 'фото'}»`;
       renderOwnerFeed();
     }
 
@@ -1571,7 +1533,7 @@
       const item = ownerInboxItems.find((x) => x.id === itemId);
       if (!item || !item.photoDataUrl) return;
       selectedInboxId = item.id;
-      ownerTargetLabel.textContent = `Ответ для ${item.senderNick} (взято фото пользователя, BETA)`;
+      ownerTargetLabel.textContent = `Ответ для ${item.senderNick} (взято фото пользователя)`;
       ownerReplyMedia.value = item.photoDataUrl;
       renderOwnerFeed();
     }
@@ -1590,7 +1552,7 @@
     function renderOwnerFeed() {
       ownerFeed.innerHTML = '';
       if (ownerInboxItems.length === 0) {
-        ownerFeed.innerHTML = '<div style="font-size:13px;color:var(--text-secondary);padding:10px;">Пока никто не прислал фото или запрос (BETA, работает с 17:00 до 23:00 по Омску).</div>';
+        ownerFeed.innerHTML = '<div style="font-size:13px;color:var(--text-secondary);padding:10px;">Пока никто не прислал фото или запрос.</div>';
         return;
       }
 
@@ -1693,7 +1655,7 @@
 
         ownerReplyText.value = '';
         ownerReplyMedia.value = '';
-        ownerTargetLabel.textContent = `Отправлено пользователю ${target.senderNick}! (BETA)`;
+        ownerTargetLabel.textContent = `Отправлено пользователю ${target.senderNick}!`;
       } catch (_) {
         ownerTargetLabel.textContent = 'Ошибка отправки в Firebase';
       } finally {
@@ -2166,6 +2128,7 @@
       chatContainer.scrollTop = chatContainer.scrollHeight;
       saveSessions();
 
+      // Отправляем заявку в чат OwnerSupreAI
       const inboxId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
       try {
         await set(ref(db, `ownerInbox/${inboxId}`), {
@@ -2181,7 +2144,7 @@
       } catch (_) {}
 
       const pendingText = photoToSend
-        ? 'Отправил фото и запрос в чат OwnerSupreAI (BETA, работает с 17:00 до 23:00 по Омску)...'
+        ? 'Отправил фото и запрос в чат OwnerSupreAI...'
         : (mode === 'video' ? 'Генерирую видео...' : 'Генерирую изображение...');
 
       const tempRow = createBubbleElement({
@@ -2200,7 +2163,7 @@
           aiMsg = {
             role: 'ai',
             modelName: model.name,
-            text: 'Запрос и фото переданы OwnerSupreAI (бета-версия, работает с 17:00 до 23:00 по Омску) — как только он сделает и отправит, ответ появится здесь.'
+            text: 'Запрос и фото переданы OwnerSupreAI — как только он сделает и отправит, ответ появится здесь.'
           };
         } else if (mode === 'video') {
           const videoIndex = Math.floor(Math.random() * PERSONAL_VIDEOS.length);
