@@ -38,11 +38,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 14px 16px;
       background: rgba(11, 13, 18, 0.85);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       z-index: 25;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .icon-btn {
@@ -56,6 +63,39 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .owner-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .owner-btn.visible {
+      display: inline-flex;
+    }
+
+    .beta-pill {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
     }
 
     .model-selector {
@@ -147,7 +187,7 @@
       top: 72px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
-      width: min(350px, calc(100vw - 24px));
+      width: min(360px, calc(100vw - 24px));
       background: linear-gradient(180deg, #171c2b 0%, #121622 100%);
       border: 1px solid rgba(99, 102, 241, 0.45);
       border-radius: 22px;
@@ -159,7 +199,7 @@
       transition: opacity 0.2s, transform 0.2s;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .update-frame.open {
@@ -229,10 +269,21 @@
       flex-shrink: 0;
     }
 
+    .update-tag.beta {
+      background: #f59e0b;
+      color: #1c1002;
+    }
+
+    .update-tag.time {
+      background: #6366f1;
+      color: #ffffff;
+    }
+
     .update-item-text {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-primary);
+      line-height: 1.35;
     }
 
     .update-ok-btn {
@@ -245,6 +296,7 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      margin-top: 2px;
     }
 
     .model-option {
@@ -491,6 +543,46 @@
       color: var(--text-primary);
     }
 
+    .attach-preview {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .attach-preview.visible {
+      display: flex;
+    }
+
+    .attach-preview-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .attach-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .attach-label {
+      font-size: 12.5px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .input-area {
       padding: 10px 14px 16px;
       background: var(--bg-main);
@@ -504,7 +596,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 6px 8px 6px 14px;
+      padding: 6px 8px 6px 10px;
       transition: opacity 0.2s, border-color 0.2s;
     }
 
@@ -513,8 +605,24 @@
       border-color: rgba(239, 68, 68, 0.45);
     }
 
+    .attach-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #1e2433;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .input-wrapper input {
       flex: 1;
+      min-width: 0;
       background: transparent;
       border: none;
       outline: none;
@@ -542,6 +650,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .action-btn:disabled {
@@ -597,6 +706,44 @@
       color: #fff;
     }
 
+    .user-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .user-nick {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .user-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1e2433;
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .create-btn {
       width: 100%;
       padding: 12px;
@@ -644,9 +791,289 @@
       background: var(--bg-card);
       border-color: var(--accent);
     }
+
+    .auth-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .auth-backdrop.open {
+      display: flex;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 360px;
+      background: #141824;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-main);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .auth-tab {
+      padding: 8px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--bg-card);
+      color: #fff;
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .auth-field label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .auth-field input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: #fff;
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    .auth-field input:focus {
+      border-color: var(--accent);
+    }
+
+    .auth-status {
+      min-height: 18px;
+      font-size: 12.5px;
+      color: #f87171;
+    }
+
+    .auth-status.ok {
+      color: #4ade80;
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 12px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .owner-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 65;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .owner-modal-backdrop.open {
+      display: flex;
+    }
+
+    .owner-modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88dvh;
+      background: #121622;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .owner-feed {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+    }
+
+    .owner-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .owner-item.answered {
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .owner-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .owner-item-nick {
+      font-weight: 700;
+      color: #fcd34d;
+    }
+
+    .owner-item-text {
+      font-size: 14px;
+      color: #fff;
+      line-height: 1.4;
+    }
+
+    .owner-item-img {
+      width: 100%;
+      max-width: 220px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .owner-item-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .owner-reply-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .owner-reply-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .owner-reply-input:focus {
+      border-color: #f59e0b;
+    }
+
+    .owner-send-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0b0d12;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
+
+  <div class="auth-backdrop" id="authBackdrop">
+    <div class="auth-card" role="dialog" aria-label="Аккаунт Super AI">
+      <div class="update-top">
+        <div class="update-title">Аккаунт Super AI</div>
+        <button type="button" class="update-close-btn" id="authCloseBtn" onclick="closeAuthModal()" style="display:none;">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabRegister" onclick="switchAuthTab('register')">Создать акк</button>
+        <button type="button" class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')">Войти</button>
+      </div>
+
+      <div class="auth-field">
+        <label for="authNick">Ник только на английском (3–20: a-z, A-Z, 0-9, _)</label>
+        <input type="text" id="authNick" maxlength="20" placeholder="Example: super_user1" autocomplete="username" />
+      </div>
+
+      <div class="auth-field">
+        <label for="authPassword">Пароль (минимум 4 символа)</label>
+        <input type="password" id="authPassword" placeholder="Введите пароль" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitAuth()" />
+      </div>
+
+      <div class="auth-status" id="authStatus"></div>
+
+      <button type="button" class="auth-submit" id="authSubmitBtn" onclick="submitAuth()">Создать аккаунт</button>
+    </div>
+  </div>
+
+  <div class="owner-modal-backdrop" id="ownerBackdrop">
+    <div class="owner-modal" role="dialog" aria-label="Панель OwnerSupreAI">
+      <div class="update-top">
+        <div class="update-title" style="display:flex;align-items:center;gap:8px;">
+          <span>👑 Чат заявок • OwnerSupreAI</span>
+          <span class="beta-pill">BETA</span>
+        </div>
+        <button type="button" class="update-close-btn" onclick="closeOwnerPanel()">✕</button>
+      </div>
+
+      <div class="owner-feed" id="ownerFeed"></div>
+
+      <div class="owner-reply-box" id="ownerReplyBox">
+        <div style="font-size: 12px; color: var(--text-secondary);" id="ownerTargetLabel">Бета-функция работает с 17:00 до 23:00 по Омску. Выбери заявку сверху:</div>
+        <input type="text" class="owner-reply-input" id="ownerReplyText" placeholder="Текст ответа пользователю (например: Готово, вот собачка!)" />
+        <input type="text" class="owner-reply-input" id="ownerReplyMedia" placeholder="Ссылка на фото/видео или DataURL (можно нажать «Взять фото»)" />
+        <button type="button" class="owner-send-btn" id="ownerSendReplyBtn" onclick="sendOwnerReply()">Отправить пользователю</button>
+      </div>
+    </div>
+  </div>
 
   <div class="drawer-backdrop" id="backdrop" onclick="toggleDrawer(false)"></div>
 
@@ -654,6 +1081,14 @@
     <div class="drawer-top">
       <div class="drawer-brand">Super AI</div>
       <button class="icon-btn" onclick="toggleDrawer(false)">✕</button>
+    </div>
+
+    <div class="user-box">
+      <div class="user-nick" id="drawerNick">Гость</div>
+      <div class="user-actions">
+        <button type="button" class="mini-btn" onclick="openAuthModal('login')">Сменить</button>
+        <button type="button" class="mini-btn" onclick="logoutUser()">Выйти</button>
+      </div>
     </div>
 
     <button class="create-btn" onclick="startNewChat()">+ Новый диалог</button>
@@ -666,17 +1101,25 @@
   <div class="model-frame" id="modelFrame" role="dialog" aria-label="Выбор модели"></div>
 
   <div class="update-frame-backdrop" id="updateFrameBackdrop" onclick="closeUpdateFrame()"></div>
-  <div class="update-frame" id="updateFrame" role="dialog" aria-label="Обновление">
+  <div class="update-frame" id="updateFrame" role="dialog" aria-label="Новое обновление">
     <div class="update-top">
-      <span class="update-badge">✨ Обновление 2 декабря 2026</span>
+      <span class="update-badge">✨ Обновление 4 декабря 2026</span>
       <button type="button" class="update-close-btn" onclick="closeUpdateFrame()" aria-label="Закрыть">✕</button>
     </div>
     <div class="update-title">Что нового</div>
     <div class="update-item">
+      <span class="update-tag beta">Beta</span>
+      <div class="update-item-text">👑 Чат заявок и отправка фото для OwnerSupreAI — бета-версия новой функции</div>
+    </div>
+    <div class="update-item">
+      <span class="update-tag time">Омск</span>
+      <div class="update-item-text">🕒 Работает с 17:00 до 23:00 по Омску</div>
+    </div>
+    <div class="update-item">
       <span class="update-tag">Новый</span>
       <div class="update-item-text">🎌 Новый Аниме 18+</div>
     </div>
-    <button type="button" class="update-ok-btn" onclick="closeUpdateFrame()">Закрыть</button>
+    <button type="button" class="update-ok-btn" onclick="closeUpdateFrame()">Понятно, закрыть</button>
   </div>
 
   <header class="header">
@@ -686,7 +1129,13 @@
       <span id="modelName">Super Photo</span>
       <span style="font-size: 11px; color: var(--text-secondary);">▼</span>
     </div>
-    <button class="icon-btn" onclick="startNewChat()" title="Новый чат">➕</button>
+    <div class="header-right">
+      <button type="button" class="owner-btn" id="ownerBtn" onclick="openOwnerPanel()" title="Панель OwnerSupreAI (BETA, 17:00–23:00 по Омску)">
+        <span>👑 Owner</span>
+        <span class="beta-pill">BETA</span>
+      </button>
+      <button class="icon-btn" onclick="startNewChat()" title="Новый чат">➕</button>
+    </div>
   </header>
 
   <main class="chat-container" id="chatContainer">
@@ -714,7 +1163,18 @@
   </main>
 
   <footer class="input-area">
+    <div class="attach-preview" id="attachPreview">
+      <div class="attach-preview-left">
+        <img class="attach-thumb" id="attachThumb" alt="Превью" />
+        <span class="attach-label" id="attachLabel">Фото прикреплено (BETA)</span>
+      </div>
+      <button type="button" class="mini-btn" onclick="clearAttachedPhoto()">Убрать</button>
+    </div>
+
+    <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoFileChange(event)" />
+
     <div class="input-wrapper" id="inputWrapper">
+      <button type="button" class="attach-btn" id="attachBtn" onclick="triggerPhotoPicker()" title="Прикрепить фото (BETA, 17:00–23:00 по Омску)">🖼️</button>
       <input
         type="text"
         id="userInput"
@@ -725,7 +1185,36 @@
     </div>
   </footer>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import {
+      getDatabase,
+      ref,
+      get,
+      set,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC1M9kLfIn7GLDcWamxR5K_EcFi_sNuZkQ",
+      authDomain: "gamestop-fad50.firebaseapp.com",
+      databaseURL: "https://gamestop-fad50-default-rtdb.firebaseio.com",
+      projectId: "gamestop-fad50",
+      storageBucket: "gamestop-fad50.firebasestorage.app",
+      messagingSenderId: "710877966087",
+      appId: "1:710877966087:web:81f237f5ac845b2f8e1fa2",
+      measurementId: "G-BH7XX7DVKN"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try {
+      getAnalytics(app);
+    } catch (_) {}
+    const db = getDatabase(app);
+
+    const OWNER_NICK_LOWER = 'ownersupreai';
+
     const PERSONAL_IMAGES = [
       "https://i.postimg.cc/VNDHbVHM/IMG-a0b3324c-123c-4719-a23f-91db4dcbf084.jpg",
       "https://i.postimg.cc/V5Q78Q5r/IMG-ffeae16e-7e35-4dfd-8e9b-4646caf7d9d3.jpg",
@@ -770,20 +1259,14 @@
       "https://denis2610kak-lgtm.github.io/Video-1/Video.Guru_20261124-193410845-compressed.mp4"
     ];
 
-    const UPDATE_VERSION = '2026-12-02';
+    const UPDATE_VERSION = '2026-12-04-oms';
     const UPDATE_DISMISSED_KEY = 'super_update_dismissed_' + UPDATE_VERSION;
+    const CURRENT_USER_KEY = 'super_current_user_v1';
+    const USER_CHATS_CACHE_PREFIX = 'super_user_chats_cache_v1_';
 
     const MODELS = [
-      {
-        id: 'photo',
-        name: 'Super Photo',
-        desc: 'он может фото 18+ делать'
-      },
-      {
-        id: 'video',
-        name: 'Super Video',
-        desc: 'он может сделать видео 18+'
-      }
+      { id: 'photo', name: 'Super Photo', desc: 'он может фото 18+ делать' },
+      { id: 'video', name: 'Super Video', desc: 'он может сделать видео 18+' }
     ];
     let currentModelIdx = 0;
 
@@ -806,13 +1289,93 @@
       "Готовый клип готов к просмотру:"
     ];
 
-    const STORAGE_KEY = 'super_local_sessions_v3';
-    let sessions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    function readSavedUser() {
+      try {
+        const rawLocal = localStorage.getItem(CURRENT_USER_KEY);
+        if (rawLocal) return JSON.parse(rawLocal);
+      } catch (_) {}
+      try {
+        if (window.name && window.name.startsWith('SUPER_USER:')) {
+          return JSON.parse(window.name.slice('SUPER_USER:'.length));
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function writeSavedUser(userObj) {
+      try {
+        if (userObj) {
+          localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(userObj));
+          window.name = 'SUPER_USER:' + JSON.stringify(userObj);
+        } else {
+          localStorage.removeItem(CURRENT_USER_KEY);
+          if (window.name && window.name.startsWith('SUPER_USER:')) {
+            window.name = '';
+          }
+        }
+      } catch (_) {}
+    }
+
+    function readCachedChats(nickKey) {
+      if (!nickKey) return [];
+      try {
+        const raw = localStorage.getItem(USER_CHATS_CACHE_PREFIX + nickKey);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function writeCachedChats(nickKey, list) {
+      if (!nickKey) return;
+      try {
+        localStorage.setItem(USER_CHATS_CACHE_PREFIX + nickKey, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    let currentUser = readSavedUser();
+    let sessions = currentUser ? readCachedChats(currentUser.nickKey) : [];
     let currentSessionId = null;
+    let authMode = 'register';
+    let isAuthSubmitting = false;
+
+    let attachedPhotoDataUrl = null;
+    let attachedPhotoName = '';
+    let ownerInboxItems = [];
+    let selectedInboxId = null;
+    let unsubInbox = null;
+    let unsubMyReplies = null;
+    const deliveredReplyIds = new Set();
 
     let isChatEnabled = true;
     let isSending = false;
     let isModelFrameOpen = false;
+
+    const authBackdrop = document.getElementById('authBackdrop');
+    const authCloseBtn = document.getElementById('authCloseBtn');
+    const tabRegister = document.getElementById('tabRegister');
+    const tabLogin = document.getElementById('tabLogin');
+    const authNick = document.getElementById('authNick');
+    const authPassword = document.getElementById('authPassword');
+    const authStatus = document.getElementById('authStatus');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const drawerNick = document.getElementById('drawerNick');
+
+    const ownerBtn = document.getElementById('ownerBtn');
+    const ownerBackdrop = document.getElementById('ownerBackdrop');
+    const ownerFeed = document.getElementById('ownerFeed');
+    const ownerTargetLabel = document.getElementById('ownerTargetLabel');
+    const ownerReplyText = document.getElementById('ownerReplyText');
+    const ownerReplyMedia = document.getElementById('ownerReplyMedia');
+    const ownerSendReplyBtn = document.getElementById('ownerSendReplyBtn');
+
+    const attachPreview = document.getElementById('attachPreview');
+    const attachThumb = document.getElementById('attachThumb');
+    const attachLabel = document.getElementById('attachLabel');
+    const photoFileInput = document.getElementById('photoFileInput');
+    const attachBtn = document.getElementById('attachBtn');
 
     const drawer = document.getElementById('drawer');
     const backdrop = document.getElementById('backdrop');
@@ -832,6 +1395,460 @@
     const modelNameEl = document.getElementById('modelName');
     const historyList = document.getElementById('historyList');
     const chatContainer = document.getElementById('chatContainer');
+
+    function isOwnerUser() {
+      return Boolean(currentUser && currentUser.nickKey === OWNER_NICK_LOWER);
+    }
+
+    function updateOwnerUiVisibility() {
+      ownerBtn.classList.toggle('visible', isOwnerUser());
+      if (!isOwnerUser()) {
+        ownerBackdrop.classList.remove('open');
+      }
+    }
+
+    function normalizeNick(raw) {
+      return raw.trim().toLowerCase();
+    }
+
+    function isValidNick(nick) {
+      return /^[a-zA-Z0-9_]{3,20}$/.test(nick);
+    }
+
+    authNick.addEventListener('input', () => {
+      const cleaned = authNick.value.replace(/[^a-zA-Z0-9_]/g, '').slice(0, 20);
+      if (authNick.value !== cleaned) {
+        authNick.value = cleaned;
+      }
+    });
+
+    function triggerPhotoPicker() {
+      if (!isChatEnabled || isSending) return;
+      if (!currentUser) {
+        openAuthModal('register', false);
+        return;
+      }
+      photoFileInput.click();
+    }
+
+    function compressImageFileToDataUrl(file, maxSide = 768, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) {
+                h = Math.round((h * maxSide) / w);
+                w = maxSide;
+              } else {
+                w = Math.round((w * maxSide) / h);
+                h = maxSide;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFileToDataUrl(file);
+        attachedPhotoDataUrl = dataUrl;
+        attachedPhotoName = file.name || 'photo.jpg';
+        attachThumb.src = dataUrl;
+        attachLabel.textContent = `${attachedPhotoName} (BETA)`;
+        attachPreview.classList.add('visible');
+      } catch (_) {}
+    }
+
+    function clearAttachedPhoto() {
+      attachedPhotoDataUrl = null;
+      attachedPhotoName = '';
+      attachThumb.src = '';
+      attachLabel.textContent = '';
+      attachPreview.classList.remove('visible');
+    }
+
+    function startRealtimeSubscriptions() {
+      if (typeof unsubInbox === 'function') {
+        unsubInbox();
+        unsubInbox = null;
+      }
+      if (typeof unsubMyReplies === 'function') {
+        unsubMyReplies();
+        unsubMyReplies = null;
+      }
+
+      if (isOwnerUser()) {
+        unsubInbox = onValue(ref(db, 'ownerInbox'), (snap) => {
+          const val = snap.exists() ? snap.val() : {};
+          const list = Object.entries(val).map(([id, item]) => ({ id, ...item }));
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          ownerInboxItems = list;
+          if (ownerBackdrop.classList.contains('open')) {
+            renderOwnerFeed();
+          }
+        });
+      }
+
+      if (currentUser && currentUser.nickKey) {
+        unsubMyReplies = onValue(ref(db, `ownerReplies/${currentUser.nickKey}`), (snap) => {
+          if (!snap.exists()) return;
+          const val = snap.val();
+          const entries = Object.entries(val).map(([id, r]) => ({ id, ...r }));
+          entries.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+          entries.forEach((reply) => {
+            if (deliveredReplyIds.has(reply.id)) return;
+            deliveredReplyIds.add(reply.id);
+
+            const targetSession =
+              sessions.find((s) => s.id === reply.sessionId) || sessions[0];
+            if (!targetSession) return;
+
+            const existsInSession = (targetSession.messages || []).some(
+              (m) => m.replyId === reply.id
+            );
+            if (existsInSession) return;
+
+            const aiMsg = {
+              role: 'ai',
+              modelName: 'OwnerSupreAI (BETA)',
+              replyId: reply.id,
+              text: reply.text || 'Готово! Вот результат:',
+              imageUrl: reply.imageUrl || undefined,
+              videoUrl: reply.videoUrl || undefined
+            };
+            targetSession.messages.push(aiMsg);
+            saveSessions();
+
+            if (currentSessionId === targetSession.id) {
+              messages.appendChild(createBubbleElement(aiMsg).row);
+              chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+          });
+        });
+      }
+    }
+
+    function openOwnerPanel() {
+      if (!isOwnerUser()) return;
+      toggleModelFrame(false);
+      toggleDrawer(false);
+      ownerBackdrop.classList.add('open');
+      renderOwnerFeed();
+    }
+
+    function closeOwnerPanel() {
+      ownerBackdrop.classList.remove('open');
+    }
+
+    function selectInboxItem(itemId) {
+      selectedInboxId = itemId;
+      const item = ownerInboxItems.find((x) => x.id === itemId);
+      if (!item) return;
+      ownerTargetLabel.textContent = `Ответ для ${item.senderNick}: «${item.text || 'фото'}» (BETA, 17:00–23:00 по Омску)`;
+      renderOwnerFeed();
+    }
+
+    function useInboxPhotoInReply(itemId) {
+      const item = ownerInboxItems.find((x) => x.id === itemId);
+      if (!item || !item.photoDataUrl) return;
+      selectedInboxId = item.id;
+      ownerTargetLabel.textContent = `Ответ для ${item.senderNick} (взято фото пользователя, BETA)`;
+      ownerReplyMedia.value = item.photoDataUrl;
+      renderOwnerFeed();
+    }
+
+    function saveInboxPhotoToDevice(itemId) {
+      const item = ownerInboxItems.find((x) => x.id === itemId);
+      if (!item || !item.photoDataUrl) return;
+      const a = document.createElement('a');
+      a.href = item.photoDataUrl;
+      a.download = `${item.senderNick || 'user'}_${item.id}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function renderOwnerFeed() {
+      ownerFeed.innerHTML = '';
+      if (ownerInboxItems.length === 0) {
+        ownerFeed.innerHTML = '<div style="font-size:13px;color:var(--text-secondary);padding:10px;">Пока никто не прислал фото или запрос (BETA, работает с 17:00 до 23:00 по Омску).</div>';
+        return;
+      }
+
+      ownerInboxItems.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'owner-item' + (item.answered ? ' answered' : '');
+
+        const head = document.createElement('div');
+        head.className = 'owner-item-head';
+
+        const nickEl = document.createElement('span');
+        nickEl.className = 'owner-item-nick';
+        nickEl.textContent = `@${item.senderNick || 'user'}`;
+
+        const stateEl = document.createElement('span');
+        stateEl.textContent = item.answered ? '✅ Отвечено' : '⏳ Ждёт тебя';
+
+        head.appendChild(nickEl);
+        head.appendChild(stateEl);
+        card.appendChild(head);
+
+        if (item.text) {
+          const txtEl = document.createElement('div');
+          txtEl.className = 'owner-item-text';
+          txtEl.textContent = item.text;
+          card.appendChild(txtEl);
+        }
+
+        if (item.photoDataUrl) {
+          const img = document.createElement('img');
+          img.className = 'owner-item-img';
+          img.src = item.photoDataUrl;
+          card.appendChild(img);
+        }
+
+        const btns = document.createElement('div');
+        btns.className = 'owner-item-btns';
+
+        const pickBtn = document.createElement('button');
+        pickBtn.type = 'button';
+        pickBtn.className = 'mini-btn';
+        pickBtn.textContent = selectedInboxId === item.id ? '✓ Выбрано' : 'Ответить этому';
+        pickBtn.onclick = () => selectInboxItem(item.id);
+        btns.appendChild(pickBtn);
+
+        if (item.photoDataUrl) {
+          const dlBtn = document.createElement('button');
+          dlBtn.type = 'button';
+          dlBtn.className = 'mini-btn';
+          dlBtn.textContent = '💾 Сохранить фото';
+          dlBtn.onclick = () => saveInboxPhotoToDevice(item.id);
+          btns.appendChild(dlBtn);
+
+          const reuseBtn = document.createElement('button');
+          reuseBtn.type = 'button';
+          reuseBtn.className = 'mini-btn';
+          reuseBtn.textContent = '📤 Взять это фото';
+          reuseBtn.onclick = () => useInboxPhotoInReply(item.id);
+          btns.appendChild(reuseBtn);
+        }
+
+        card.appendChild(btns);
+        ownerFeed.appendChild(card);
+      });
+    }
+
+    async function sendOwnerReply() {
+      if (!isOwnerUser()) return;
+      const target =
+        ownerInboxItems.find((x) => x.id === selectedInboxId) ||
+        ownerInboxItems.find((x) => !x.answered) ||
+        ownerInboxItems[0];
+
+      if (!target || !target.senderNickKey) {
+        ownerTargetLabel.textContent = 'Нет заявки для отправки';
+        return;
+      }
+
+      const textVal = ownerReplyText.value.trim();
+      const mediaVal = ownerReplyMedia.value.trim();
+      if (!textVal && !mediaVal) return;
+
+      ownerSendReplyBtn.disabled = true;
+      try {
+        const replyId = 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        const isVideoUrl = /\.(mp4|webm|mov)(\?|$)/i.test(mediaVal);
+
+        const payload = {
+          id: replyId,
+          inboxId: target.id,
+          sessionId: target.sessionId || null,
+          text: textVal || 'Готово! Вот результат:',
+          imageUrl: (!isVideoUrl && mediaVal) ? mediaVal : null,
+          videoUrl: (isVideoUrl && mediaVal) ? mediaVal : null,
+          createdAt: Date.now()
+        };
+
+        await set(ref(db, `ownerReplies/${target.senderNickKey}/${replyId}`), payload);
+        await set(ref(db, `ownerInbox/${target.id}/answered`), true);
+
+        ownerReplyText.value = '';
+        ownerReplyMedia.value = '';
+        ownerTargetLabel.textContent = `Отправлено пользователю ${target.senderNick}! (BETA)`;
+      } catch (_) {
+        ownerTargetLabel.textContent = 'Ошибка отправки в Firebase';
+      } finally {
+        ownerSendReplyBtn.disabled = false;
+      }
+    }
+
+    function setAuthStatus(msg, ok = false) {
+      authStatus.textContent = msg;
+      authStatus.classList.toggle('ok', ok);
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      tabRegister.classList.toggle('active', mode === 'register');
+      tabLogin.classList.toggle('active', mode === 'login');
+      authSubmitBtn.textContent = mode === 'register' ? 'Создать аккаунт' : 'Войти';
+      setAuthStatus('');
+    }
+
+    function openAuthModal(mode = 'register', canClose = true) {
+      switchAuthTab(mode);
+      authCloseBtn.style.display = (canClose && currentUser) ? 'flex' : 'none';
+      authBackdrop.classList.add('open');
+      setTimeout(() => authNick.focus(), 50);
+    }
+
+    function closeAuthModal() {
+      if (!currentUser) return;
+      authBackdrop.classList.remove('open');
+      setAuthStatus('');
+    }
+
+    async function loadUserSessionsFromFirebase() {
+      if (!currentUser) {
+        sessions = [];
+        renderHistory();
+        return;
+      }
+      const cached = readCachedChats(currentUser.nickKey);
+      if (cached.length > 0 && sessions.length === 0) {
+        sessions = cached;
+      }
+      renderHistory();
+
+      try {
+        const snap = await get(ref(db, `userChats/${currentUser.nickKey}`));
+        if (snap.exists()) {
+          const val = snap.val();
+          const remoteList = Array.isArray(val) ? val : Object.values(val);
+          if (remoteList.length > 0 || cached.length === 0) {
+            sessions = remoteList;
+            writeCachedChats(currentUser.nickKey, sessions);
+            renderHistory();
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function saveSessions() {
+      renderHistory();
+      if (!currentUser) return;
+      writeCachedChats(currentUser.nickKey, sessions);
+      try {
+        await set(ref(db, `userChats/${currentUser.nickKey}`), sessions);
+      } catch (_) {}
+    }
+
+    function applyLoggedInUser(userObj) {
+      currentUser = userObj;
+      writeSavedUser(userObj);
+      drawerNick.textContent = userObj.nick;
+      updateOwnerUiVisibility();
+      authBackdrop.classList.remove('open');
+      setAuthStatus('');
+      startNewChat();
+      loadUserSessionsFromFirebase();
+      startRealtimeSubscriptions();
+    }
+
+    async function submitAuth() {
+      if (isAuthSubmitting) return;
+      const rawNick = authNick.value.trim();
+      const nickKey = normalizeNick(rawNick);
+      const password = authPassword.value;
+
+      if (!isValidNick(rawNick)) {
+        setAuthStatus('Ник только на английском: 3–20 символов (a-z, A-Z, 0-9, _)');
+        return;
+      }
+      if (password.length < 4) {
+        setAuthStatus('Пароль должен быть не короче 4 символов');
+        return;
+      }
+
+      isAuthSubmitting = true;
+      authSubmitBtn.disabled = true;
+      setAuthStatus('Проверяю в базе...', true);
+
+      try {
+        const userRef = ref(db, `users/${nickKey}`);
+        const snap = await get(userRef);
+
+        if (authMode === 'register') {
+          if (snap.exists()) {
+            setAuthStatus('Такой ник уже занят, выбери другой!');
+            return;
+          }
+          const newUser = {
+            nick: rawNick,
+            nickKey,
+            password,
+            createdAt: Date.now()
+          };
+          await set(userRef, newUser);
+          applyLoggedInUser({ nick: rawNick, nickKey });
+        } else {
+          if (!snap.exists()) {
+            setAuthStatus('Аккаунт с таким ником не найден');
+            return;
+          }
+          const existing = snap.val();
+          if (existing.password !== password) {
+            setAuthStatus('Неверный пароль');
+            return;
+          }
+          applyLoggedInUser({ nick: existing.nick || rawNick, nickKey });
+        }
+      } catch (err) {
+        setAuthStatus('Ошибка подключения к Firebase. Проверь правила базы.');
+      } finally {
+        isAuthSubmitting = false;
+        authSubmitBtn.disabled = false;
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      sessions = [];
+      clearAttachedPhoto();
+      writeSavedUser(null);
+      drawerNick.textContent = 'Гость';
+      updateOwnerUiVisibility();
+      if (typeof unsubInbox === 'function') {
+        unsubInbox();
+        unsubInbox = null;
+      }
+      if (typeof unsubMyReplies === 'function') {
+        unsubMyReplies();
+        unsubMyReplies = null;
+      }
+      toggleDrawer(false);
+      startNewChat();
+      openAuthModal('login', false);
+    }
 
     function showUpdateFrameIfNeeded() {
       if (!localStorage.getItem(UPDATE_DISMISSED_KEY)) {
@@ -912,6 +1929,7 @@
       const locked = !isChatEnabled || isSending;
       userInput.disabled = locked;
       sendBtn.disabled = locked;
+      attachBtn.disabled = locked;
       inputWrapper.classList.toggle('locked', !isChatEnabled);
       statusDot.classList.toggle('offline', !isChatEnabled);
 
@@ -931,15 +1949,6 @@
       updateInputState();
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      modelNameEl.textContent = getCurrentModel().name;
-      renderHistory();
-      renderModelFrame();
-      updateQuickCard();
-      updateInputState();
-      showUpdateFrameIfNeeded();
-    });
-
     function toggleDrawer(show) {
       if (show) toggleModelFrame(false);
       drawer.classList.toggle('open', show);
@@ -958,6 +1967,10 @@
 
     function quickAsk(text) {
       if (!isChatEnabled || isSending) return;
+      if (!currentUser) {
+        openAuthModal('register', false);
+        return;
+      }
       toggleModelFrame(false);
       toggleDrawer(false);
       userInput.value = text;
@@ -988,11 +2001,23 @@
 
       const sender = document.createElement('div');
       sender.className = 'msg-sender';
-      sender.textContent = msg.role === 'user' ? 'Вы' : (msg.modelName || 'Super');
+      sender.textContent = msg.role === 'user' ? (currentUser?.nick || 'Вы') : (msg.modelName || 'Super');
 
       const bubble = document.createElement('div');
       bubble.className = 'msg-bubble';
       bubble.textContent = msg.text;
+
+      if (msg.attachedPhotoDataUrl) {
+        const wrap = document.createElement('div');
+        wrap.className = 'gen-img-wrap';
+
+        const img = new Image();
+        img.className = 'gen-img';
+        img.src = msg.attachedPhotoDataUrl;
+
+        wrap.appendChild(img);
+        bubble.appendChild(wrap);
+      }
 
       if (msg.imageUrl) {
         const wrap = document.createElement('div');
@@ -1051,11 +2076,6 @@
       return { row, bubble };
     }
 
-    function saveSessions() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
-      renderHistory();
-    }
-
     function openSession(sessionId) {
       const session = sessions.find(s => s.id === sessionId);
       if (!session) return;
@@ -1066,7 +2086,7 @@
       messages.style.display = 'flex';
       messages.innerHTML = '';
 
-      session.messages.forEach(msg => {
+      (session.messages || []).forEach(msg => {
         const { row } = createBubbleElement(msg);
         messages.appendChild(row);
       });
@@ -1078,6 +2098,11 @@
 
     function renderHistory() {
       historyList.innerHTML = '';
+
+      if (!currentUser) {
+        historyList.innerHTML = '<div style="font-size: 12px; color: #94a3b8; padding: 6px;">Войдите в аккаунт</div>';
+        return;
+      }
 
       if (sessions.length === 0) {
         historyList.innerHTML = '<div style="font-size: 12px; color: #94a3b8; padding: 6px;">История пуста</div>';
@@ -1093,11 +2118,16 @@
       });
     }
 
-    function sendMsg() {
+    async function sendMsg() {
       if (!isChatEnabled || isSending) return;
+      if (!currentUser) {
+        openAuthModal('register', false);
+        return;
+      }
 
       const text = userInput.value.trim();
-      if (!text) return;
+      const photoToSend = attachedPhotoDataUrl;
+      if (!text && !photoToSend) return;
 
       toggleModelFrame(false);
       const model = getCurrentModel();
@@ -1107,8 +2137,10 @@
       heroScreen.style.display = 'none';
       messages.style.display = 'flex';
       userInput.value = '';
+      clearAttachedPhoto();
 
-      const isAnime18 = text.toLowerCase().includes('аниме');
+      const displayText = text || 'Прислал фото';
+      const isAnime18 = displayText.toLowerCase().includes('аниме');
       const mode = isAnime18 ? 'anime' : (model.id === 'video' ? 'video' : 'photo');
       const prefixIcon = mode === 'video' ? '🎬 ' : (mode === 'anime' ? '🎌 ' : '🖼️ ');
 
@@ -1116,7 +2148,7 @@
         currentSessionId = Date.now().toString();
         sessions.unshift({
           id: currentSessionId,
-          title: prefixIcon + text,
+          title: prefixIcon + displayText,
           messages: []
         });
         if (sessions.length > 15) sessions.pop();
@@ -1124,13 +2156,33 @@
 
       const activeSession = sessions.find(s => s.id === currentSessionId);
 
-      const userMsg = { role: 'user', text: text };
+      const userMsg = {
+        role: 'user',
+        text: displayText,
+        attachedPhotoDataUrl: photoToSend || undefined
+      };
       activeSession.messages.push(userMsg);
       messages.appendChild(createBubbleElement(userMsg).row);
       chatContainer.scrollTop = chatContainer.scrollHeight;
       saveSessions();
 
-      const pendingText = mode === 'video' ? 'Генерирую видео...' : 'Генерирую изображение...';
+      const inboxId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      try {
+        await set(ref(db, `ownerInbox/${inboxId}`), {
+          id: inboxId,
+          senderNick: currentUser.nick,
+          senderNickKey: currentUser.nickKey,
+          sessionId: currentSessionId,
+          text: text || '',
+          photoDataUrl: photoToSend || null,
+          answered: false,
+          createdAt: Date.now()
+        });
+      } catch (_) {}
+
+      const pendingText = photoToSend
+        ? 'Отправил фото и запрос в чат OwnerSupreAI (BETA, работает с 17:00 до 23:00 по Омску)...'
+        : (mode === 'video' ? 'Генерирую видео...' : 'Генерирую изображение...');
 
       const tempRow = createBubbleElement({
         role: 'ai',
@@ -1144,7 +2196,13 @@
         tempRow.remove();
 
         let aiMsg;
-        if (mode === 'video') {
+        if (photoToSend) {
+          aiMsg = {
+            role: 'ai',
+            modelName: model.name,
+            text: 'Запрос и фото переданы OwnerSupreAI (бета-версия, работает с 17:00 до 23:00 по Омску) — как только он сделает и отправит, ответ появится здесь.'
+          };
+        } else if (mode === 'video') {
           const videoIndex = Math.floor(Math.random() * PERSONAL_VIDEOS.length);
           const captionIndex = Math.floor(Math.random() * VIDEO_CAPTIONS.length);
           aiMsg = {
@@ -1183,6 +2241,45 @@
         updateInputState();
       }, 350);
     }
+
+    window.switchAuthTab = switchAuthTab;
+    window.openAuthModal = openAuthModal;
+    window.closeAuthModal = closeAuthModal;
+    window.submitAuth = submitAuth;
+    window.logoutUser = logoutUser;
+    window.openOwnerPanel = openOwnerPanel;
+    window.closeOwnerPanel = closeOwnerPanel;
+    window.selectInboxItem = selectInboxItem;
+    window.useInboxPhotoInReply = useInboxPhotoInReply;
+    window.saveInboxPhotoToDevice = saveInboxPhotoToDevice;
+    window.sendOwnerReply = sendOwnerReply;
+    window.triggerPhotoPicker = triggerPhotoPicker;
+    window.handlePhotoFileChange = handlePhotoFileChange;
+    window.clearAttachedPhoto = clearAttachedPhoto;
+    window.closeUpdateFrame = closeUpdateFrame;
+    window.toggleModelFrame = toggleModelFrame;
+    window.toggleDrawer = toggleDrawer;
+    window.startNewChat = startNewChat;
+    window.quickAsk = quickAsk;
+    window.sendMsg = sendMsg;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      modelNameEl.textContent = getCurrentModel().name;
+      renderModelFrame();
+      updateQuickCard();
+      updateInputState();
+      showUpdateFrameIfNeeded();
+      updateOwnerUiVisibility();
+
+      if (currentUser && currentUser.nickKey) {
+        drawerNick.textContent = currentUser.nick;
+        loadUserSessionsFromFirebase();
+        startRealtimeSubscriptions();
+      } else {
+        renderHistory();
+        openAuthModal('register', false);
+      }
+    });
   </script>
 </body>
 </html>
